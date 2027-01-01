@@ -1,0 +1,44 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Scrap-Bot • Plant Rescue</title>
+<link rel="stylesheet" href="./css/game.css">
+<body>
+<canvas id=field></canvas>
+<button hidden id=compact>COMPACT!</button>
+<div id=screen><div id=panel><h1>SCRAP-BOT</h1><h2>PLANT RESCUE</h2><p id=mission>Bring the plant to space!<br><small>Tap the yellow arrows to help.</small></p><div id="choices">
+  <button id=start>START</button>
+  <button id="retrieve">EVE Retrieve</button>
+</div></div></div>
+<button id=sound aria-label="Toggle sound"><svg width="26" height="26" viewBox="0 0 26 26" fill="white"><path d="M2 9H7L14 3V23L7 17H2Z"/><path id=waves d="M17 9Q21 13 17 17M20 5Q28 13 20 21" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></button>
+<div hidden id=map><strong id=heading>CHOOSE A ZONE</strong><div id=cards><button aria-label="Landfill Origin"></button><button aria-label="Frozen Tundra and Rocket Graveyard"></button><button aria-label="Zero-G Salvage Dock"></button></div></div>
+<button id=tunes aria-label="Toggle music" aria-pressed=true>♫</button>
+
+<section hidden id="chase" aria-label="EVE Retrieve">
+  <div id="meters" hidden>
+    <div id="signal">
+      <svg viewBox="0 0 40 30" width="33" height="27" fill="currentColor" aria-hidden="true">
+        <path d="M20 1 Q10 1 10 11 Q-3 15 2 19 Q20 27 38 19 Q43 15 30 11 Q30 1 20 1Z"/>
+        <path d="M8 24l-2 6h5l2-5zm24 0 2 6h-5l-2-5zM18 26v4h4v-4z"/>
+        <path d="M13 10 Q20 12 27 10 Q27 4 20 4 Q13 4 13 10" fill="#184059"/>
+      </svg>
+      <span id="range"></span><span id="face"></span>
+    </div>
+    <div id="track"><div id="fill"></div></div>
+  </div>
+  <button id="pause" hidden aria-label="Pause chase"><span></span><span></span></button>
+  <div id="shade">
+    <div id="brief">
+      <h3 id="caption">EVE Retrieve</h3>
+      <p id="hint"></p>
+      <div id="speeds" role="group" aria-label="Chase speed">
+        <button data-speed="Slow">Slow<small>Easy</small></button>
+        <button data-speed="Normal">Normal</button>
+        <button data-speed="Fast">Fast</button>
+      </div>
+      <div id="actions">
+        <button id="home">Menu</button>
+        <button id="launch">Start Chase</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="module" src="./js/main.js"></script>
+</body></html>
